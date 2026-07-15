@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main(){
+    int n,i,j,x; // Added j to declarations
+    int count=0;
+    int firstPos=-1;
+
+    // Input array size
+    printf("Enter the number of elements:");
+    scanf("%d",&n);
+
+    int arr[n];
+
+    // Input array elements
+    printf("Enter %d elements:\n",n);
+    for(i=0;i<n;i++){
+        scanf("%d",&arr[i]);
+    }
+
+    // Input element for search
+    printf("Enter the number to find occurence: ");
+    scanf("%d",&x);
+
+    for(j=0;j<n;j++){
+        if (arr[j]==x){ // Changed array to arr
+            count++;
+            if(firstPos==-1){
+                firstPos=j+1;
+            }
+        }
+    }
+
+    // Optional: Print the results
+    printf("Occurrence count: %d\n", count);
+    printf("First position: %d\n", firstPos);
+
+    return 0;
+}
